@@ -6,12 +6,15 @@ const SENTENCE =
 
 const MAX_CODE_POINTS = 240;
 
+// LF, VT, FF, CR, NEL, LINE SEPARATOR, PARAGRAPH SEPARATOR: anything that can break a line.
+const LINE_BREAK = /[\n\v\f\r\u0085\u2028\u2029]/u;
+
 function validate(text: string): void {
   const length = [...text].length;
   if (length < 1 || length > MAX_CODE_POINTS) {
     throw new Error(`Sentence must be 1-${MAX_CODE_POINTS} code points, got ${length}.`);
   }
-  if (/[\r\n]/.test(text)) {
+  if (LINE_BREAK.test(text)) {
     throw new Error("Sentence must not contain line breaks.");
   }
 }

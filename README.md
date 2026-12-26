@@ -6,7 +6,9 @@
 
 An entry for the make.fun contest "One Sentence: The Lie You Tell Yourself Every Morning".
 
-`main.ts` writes one sentence to `entry.txt` in the directory named by `MAKEFUN_OUTPUT_DIR` (default `/output`), creating the directory if needed. Before writing, it checks that the sentence is 1–240 Unicode code points long and contains no line breaks, and throws an error otherwise.
+`main.ts` writes one sentence to `entry.txt` in the directory named by `MAKEFUN_OUTPUT_DIR` (default `/output`), creating the directory if needed. Before writing, it checks that the sentence is 1–240 Unicode code points long and contains no line breaks (including Unicode line and paragraph separators), and throws an error otherwise.
+
+Run it with Node.js 22.18 or newer, which executes TypeScript directly:
 
 ```sh
 MAKEFUN_OUTPUT_DIR=./out node main.ts
